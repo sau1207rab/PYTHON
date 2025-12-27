@@ -1,0 +1,78 @@
+select 
+
+SR.SR_NUMBER as SRNumber, 
+
+SR.EXTN_ATTRIBUTE_CHAR080 as sitecode, 
+
+SR.EXTN_ATTRIBUTE_CHAR075 as service_level, 
+
+SR.EXTN_ATTRIBUTE_NUMBER019 as TotalDiskSpace, 
+
+SR.EXTN_ATTRIBUTE_NUMBER020 as usedDiskSpace, 
+
+SR.EXTN_ATTRIBUTE_NUMBER022 as studies_current_year, 
+
+SR.EXTN_ATTRIBUTE_NUMBER021 as sudiesPrevioudYear, 
+
+SR.EXTN_ATTRIBUTE_CHAR086  as courseofaction, 
+
+SR.EXTN_ATTRIBUTE_CHAR110 as InstalledSoftware,
+
+SR.SEVERITY_CD as Priority,
+
+SR.EXTN_ATTRIBUTE_CHAR061 as systemReturn,
+
+SR.EXTN_ATTRIBUTE_CHAR060 as shipMethod,
+
+SR.TITLE as Synopsis,
+
+SR.EXTN_ATTRIBUTE_NUMBER010 as system_id, 
+
+SR.EXTN_ATTRIBUTE_TIMESTAMP013 as	purchAprovalTS,			
+
+SR.EXTN_ATTRIBUTE_TIMESTAMP014	as FinanceApprovalTS,
+
+SR.EXTN_ATTRIBUTE_TIMESTAMP015	as EscalationApprovalTs,
+
+SR.EXTN_ATTRIBUTE_NUMBER016	as FinanceApprover,
+
+SR.EXTN_ATTRIBUTE_NUMBER015	as PurchasingApprover,
+
+SR.EXTN_ATTRIBUTE_NUMBER014	as EscalationApproverId,			
+
+SR.REPORTED_BY_PARTY_ID as TSE,
+
+SR.EXTN_ATTRIBUTE_CHAR062 as NotesForIWO,			
+
+SR.EXTN_ATTRIBUTE_CHAR052 as ShippingAddress,
+
+Account.ORGANIZATION_NAME as SiteName,
+
+Owner.PERSON_NAME AS TSEName,
+
+Resources.PERSON_NAME as EscalationApprover,
+
+Asset.EXTN_ATTRIBUTE_CHAR003 as  MachineName,
+
+Asset.EXTN_ATTRIBUTE_CHAR004 as MakeModel,
+
+Asset.EXTN_ATTRIBUTE_TIMESTAMP001 as WarrantyExpDate,
+
+Asset.SERIAL_NUM as ServiceTag,
+
+Asset.EXTN_ATTRIBUTE_CHAR006 as DriveType
+ 
+from SVC_SERVICE_REQUESTS SR 
+
+LEFT JOIN ZCA_ASSET Asset ON SR.EXTN_ATTRIBUTE_NUMBER010 = Asset.ASSET_ID 
+
+LEFT JOIN HZ_ORGANIZATION_PROFILES Account ON SR.ACCOUNT_PARTY_ID = Account.party_id 
+
+LEFT JOIN HZ_PERSON_PROFILES Owner ON SR.REPORTED_BY_PARTY_ID = Owner.party_id 
+
+LEFT JOIN JTF_RS_RESOURCE_PROFILES Resources ON SR.EXTN_ATTRIBUTE_NUMBER014 = Resources.resource_profile_id
+LEFT JOIN JTF_RS_RESOURCE_PROFILES FinanceApproverRes ON SR.EXTN_ATTRIBUTE_NUMBER016 = FinanceApproverRes.resource_profile_id
+LEFT JOIN JTF_RS_RESOURCE_PROFILES PurchasingApproverRes ON SR.EXTN_ATTRIBUTE_NUMBER015 = PurchasingApproverRes.resource_profile_id
+
+where SR.SR_NUMBER = :SRNUMBER
+ 

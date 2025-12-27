@@ -1,0 +1,15 @@
+import Aop
+import icici, MulTableExp
+print("-------------------------")
+print("Val of PI=",icici.PI)
+print("Val of E=",icici.E)
+print("-------------------------")
+Aop.addOp(10,20)
+Aop.subOp(20,30)
+Aop.mulOp(30,50)
+print("-------------------------")
+print("Bank Name=",icici.BankName)
+print("Bank Address=",icici.Addr)
+icici.simpleInt()
+print("-------------------------")
+MulTableExp.table(int(input("Enter a Number for generating Mul Table: ")))

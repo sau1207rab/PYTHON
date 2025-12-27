@@ -1,0 +1,10 @@
+def menu():
+    print("="*50)
+    print("\tArea and Perimeter of Different Figures")
+    print("="*50)
+    print("\t1. Circle")
+    print("\t2. Square")
+    print("\t3. Rectangle")
+    print("\t4. Triangle")
+    print("\t5. Exit")
+    print("="*50)
